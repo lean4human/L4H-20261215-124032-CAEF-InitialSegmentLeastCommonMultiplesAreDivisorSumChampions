@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "541ae40cca67390c172741e64a0b78da5da7b8e1d4ce4f37cc23d9f83808e6f2",
-      "source": {
-        "revision": "a41d2faef0aa4081ea1cd020b5c3f0498973e6ba",
-        "path": "README.md",
-        "sha256": "d078d1ef7c135d23725e9b1c93225a1fc6499a47fc82d1efacbd369c8d78da5d",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 172, item 13, the question about least common multiples as divisor-sum champions",
-        "prior_credit": "Erdős records the case of one summand and gives 18 as a two-summand champion outside the least-common-multiple sequence."
-      },
       "reading": {
         "en": {
           "statement": "Is $M_m$ an $r$-champion for every pair of positive integers $m,r$?",
@@ -35,7 +23,43 @@
           "title": "初始整数段的最小公倍数是否对每个项数限制都是冠军",
           "value": "核验每个正项数限制下首个缺失和是否满足纪录条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m = 1 时 M_1 = 1，严格纪录的比较集合为空。r = 1 时只需检查单因子表示。若加入 r = 0，则 g_0(1) = g_0(2) = 1，M_2 = 2 会失去严格纪录。m = 5 和 m = 6 给出相同的 M_m = 60，纪录只比较较小整数值。",
+        "correspondence": {
+          "conclusion": "对每个允许的 m、r，M_m 的 g_r 值严格大于每个较小正整数的 g_r 值。",
+          "correspondence": "四个连续锚点分别对应最小不可表示正整数、严格纪录、闭区间最小公倍数以及两重全称量词。",
+          "definitions": "有限集 D 取自 n 的正因子，基数至多为 r，总和等于待表示的整数。g_r(n) 取所有未被这样表示的正整数的最小值。M_m 是闭区间 1 至 m 内整数的最小公倍数。",
+          "hypotheses": "端点 m 和项数限制 r 都为正整数。纪录比较涉及所有满足 0 < t < M_m 的整数 t。",
+          "reviewer": "site-review-mqYuek4UUketUYFVwfXi6Tp9QAWgV5Ul0fu8m9F0z6g",
+          "scope": "原题主张 M_m 在每个正项数限制下都是冠军。原刊把全部冠军恰为这些最小公倍数的分类结论限定在 r = 1，并用 18 说明更高项数下还可有其他冠军。",
+          "source_statement": "1995 年原刊印刷页 172 第 13 项末段在陈述 r = 1 的情形之后，提出 M_m 也可能都是 r-冠军。冻结双语题面把这个猜测写成对每对正整数 m、r 的问题。"
+        },
+        "dependencies": "冻结 Lean 源码用 Mathlib 的自然数正因子集、有限集运算、自然数下确界、闭区间和有限集最小公倍数表达定义。",
+        "domains": "端点 m、项数限制 r、候选冠军及比较对象均为正整数。在每次求 g_r(n) 时，正参数 n 保证 n.divisors 表示通常的正因子集。",
+        "evidence": {
+          "audit_sha256": "06062e042bdd26d37985c6dbef84669102d2e6da72f7b5350a366af62d7c90e4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c64e9f6f7d6439d346713b373fb7edae1bd7008e8b79a7fceaf9a66d287c9921"
+        },
+        "nonvacuity": "m = 2 时已存在比较对象 1，且 g_1(2) = 3 > g_1(1) = 2。对任一正 n，所有表示的和至多为其全部正因子之和，该和加一保证定义 g_r(n) 的集合非空。自然数上的下确界因此是其最小元。",
+        "preparer": "site-publication-a41d2faef0aa4081ea1cd020b5c3f0498973e6ba",
+        "reviewer": "site-review-mqYuek4UUketUYFVwfXi6Tp9QAWgV5Ul0fu8m9F0z6g",
+        "source_sha256": "d078d1ef7c135d23725e9b1c93225a1fc6499a47fc82d1efacbd369c8d78da5d",
+        "target_digest": "541ae40cca67390c172741e64a0b78da5da7b8e1d4ce4f37cc23d9f83808e6f2"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 172, item 13, the question about least common multiples as divisor-sum champions",
+        "path": "README.md",
+        "prior_credit": "Erdős records the case of one summand and gives 18 as a two-summand champion outside the least-common-multiple sequence.",
+        "revision": "a41d2faef0aa4081ea1cd020b5c3f0498973e6ba",
+        "sha256": "d078d1ef7c135d23725e9b1c93225a1fc6499a47fc82d1efacbd369c8d78da5d"
+      },
+      "state": "ready",
+      "target_digest": "541ae40cca67390c172741e64a0b78da5da7b8e1d4ce4f37cc23d9f83808e6f2"
     }
   }
 }

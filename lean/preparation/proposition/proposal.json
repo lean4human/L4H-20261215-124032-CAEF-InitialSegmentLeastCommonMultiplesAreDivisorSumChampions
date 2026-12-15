@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $r$ and $n$, let $g_r(n)$ be the least positive integer that cannot be written as a sum of at most $r$ distinct positive divisors of $n$.",
+      "id": "first-missing-sum",
+      "lean_fragment": "def erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\nnoncomputable def erdos18G (r n : ℕ) : ℕ :=\n  sInf {t : ℕ | 0 < t ∧ ¬ erdos18Represents n r t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $n$ an $r$-champion when $g_r(n)>g_r(t)$ for every positive integer $t<n$.",
+      "id": "strict-record",
+      "lean_fragment": "noncomputable def erdos18RChampion (r n : ℕ) : Prop :=\n  0 < n ∧ ∀ t : ℕ, 0 < t → t < n → erdos18G r t < erdos18G r n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $m$, let $M_m=\\operatorname{lcm}(1,2,\\ldots,m)$.",
+      "id": "initial-segment-lcm",
+      "lean_fragment": "def erdos18LcmUpTo (m : ℕ) : ℕ :=\n  (Finset.Icc 1 m).lcm id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $M_m$ an $r$-champion for every pair of positive integers $m,r$?",
+      "id": "all-positive-limits",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m r : ℕ, 0 < m → 0 < r → erdos18RChampion r (erdos18LcmUpTo m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a41d2faef0aa4081ea1cd020b5c3f0498973e6ba",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the proposed record property for every positive endpoint and every positive summand limit.",
+      "credit": "Paul Erdős posed this question in the final paragraph of item 13 on printed page 172 of his 1995 Resenhas article. He records that the initial-segment least common multiples are exactly the one-summand champions and gives 18 as a two-summand champion outside that sequence.",
+      "motivation": "Fix a limit on the number of distinct divisors in a sum, and compare integers by the first positive sum they miss. Erdős suggests initial-segment least common multiples as candidates for setting records as the limit varies.",
+      "statement": "Is $M_m$ an $r$-champion for every pair of positive integers $m,r$?",
+      "title": "Whether initial-segment least common multiples are divisor-sum champions for every summand limit"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题将纪录条件写成对每个正整数端点和每个正项数限制的全称命题。",
+      "credit": "Paul Erdős 在 1995 年 Resenhas 论文印刷页 172 第 13 项末段提出此问。他记载初始整数段的最小公倍数恰为全部一项冠军，并举出序列外的二项冠军 18。",
+      "motivation": "先固定最多能用几个互异因子，再按首个无法表示的正整数比较各个整数。Erdős 据一项限制下的纪录，提出在其他项数限制下也考察初始整数段的最小公倍数。",
+      "statement": "对每对正整数 $m,r$，$M_m$ 都是 $r$-冠军吗？",
+      "title": "初始整数段的最小公倍数是否对每个项数限制都是冠军"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-124032-CAEF-InitialSegmentLeastCommonMultiplesAreDivisorSumChampions",
+  "review_scope": {
+    "boundary_cases": "m = 1 时 M_1 = 1，严格纪录的比较集合为空。r = 1 时只需检查单因子表示。若加入 r = 0，则 g_0(1) = g_0(2) = 1，M_2 = 2 会失去严格纪录。m = 5 和 m = 6 给出相同的 M_m = 60，纪录只比较较小整数值。",
+    "correspondence": {
+      "conclusion": "对每个允许的 m、r，M_m 的 g_r 值严格大于每个较小正整数的 g_r 值。",
+      "correspondence": "四个连续锚点分别对应最小不可表示正整数、严格纪录、闭区间最小公倍数以及两重全称量词。",
+      "definitions": "有限集 D 取自 n 的正因子，基数至多为 r，总和等于待表示的整数。g_r(n) 取所有未被这样表示的正整数的最小值。M_m 是闭区间 1 至 m 内整数的最小公倍数。",
+      "hypotheses": "端点 m 和项数限制 r 都为正整数。纪录比较涉及所有满足 0 < t < M_m 的整数 t。",
+      "reviewer": "site-review-mqYuek4UUketUYFVwfXi6Tp9QAWgV5Ul0fu8m9F0z6g",
+      "scope": "原题主张 M_m 在每个正项数限制下都是冠军。原刊把全部冠军恰为这些最小公倍数的分类结论限定在 r = 1，并用 18 说明更高项数下还可有其他冠军。",
+      "source_statement": "1995 年原刊印刷页 172 第 13 项末段在陈述 r = 1 的情形之后，提出 M_m 也可能都是 r-冠军。冻结双语题面把这个猜测写成对每对正整数 m、r 的问题。"
+    },
+    "dependencies": "冻结 Lean 源码用 Mathlib 的自然数正因子集、有限集运算、自然数下确界、闭区间和有限集最小公倍数表达定义。",
+    "domains": "端点 m、项数限制 r、候选冠军及比较对象均为正整数。在每次求 g_r(n) 时，正参数 n 保证 n.divisors 表示通常的正因子集。",
+    "nonvacuity": "m = 2 时已存在比较对象 1，且 g_1(2) = 3 > g_1(1) = 2。对任一正 n，所有表示的和至多为其全部正因子之和，该和加一保证定义 g_r(n) 的集合非空。自然数上的下确界因此是其最小元。",
+    "preparer": "site-publication-a41d2faef0aa4081ea1cd020b5c3f0498973e6ba",
+    "reviewer": "site-review-mqYuek4UUketUYFVwfXi6Tp9QAWgV5Ul0fu8m9F0z6g",
+    "source_sha256": "d078d1ef7c135d23725e9b1c93225a1fc6499a47fc82d1efacbd369c8d78da5d",
+    "target_digest": "541ae40cca67390c172741e64a0b78da5da7b8e1d4ce4f37cc23d9f83808e6f2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 172, item 13, the question about least common multiples as divisor-sum champions",
+    "path": "README.md",
+    "prior_credit": "Erdős records the case of one summand and gives 18 as a two-summand champion outside the least-common-multiple sequence.",
+    "revision": "a41d2faef0aa4081ea1cd020b5c3f0498973e6ba",
+    "sha256": "d078d1ef7c135d23725e9b1c93225a1fc6499a47fc82d1efacbd369c8d78da5d"
+  },
+  "source_digest": "d078d1ef7c135d23725e9b1c93225a1fc6499a47fc82d1efacbd369c8d78da5d",
+  "sources": {
+    "README.md": {
+      "sha256": "d078d1ef7c135d23725e9b1c93225a1fc6499a47fc82d1efacbd369c8d78da5d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\nnoncomputable def erdos18G (r n : ℕ) : ℕ :=\n  sInf {t : ℕ | 0 < t ∧ ¬ erdos18Represents n r t}\n\nnoncomputable def erdos18RChampion (r n : ℕ) : Prop :=\n  0 < n ∧ ∀ t : ℕ, 0 < t → t < n → erdos18G r t < erdos18G r n\n\ndef erdos18LcmUpTo (m : ℕ) : ℕ :=\n  (Finset.Icc 1 m).lcm id\n\ndef wishpool_target_prop : Prop :=\n  ∀ m r : ℕ, 0 < m → 0 < r → erdos18RChampion r (erdos18LcmUpTo m)\n",
+    "state": "preparing",
+    "target_digest": "541ae40cca67390c172741e64a0b78da5da7b8e1d4ce4f37cc23d9f83808e6f2"
+  },
+  "target_id": "proposition"
+}
