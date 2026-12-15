@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-124032-CAEF-InitialSegmentLeastCommonMultiplesAreDivisorSumChampions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "541ae40cca67390c172741e64a0b78da5da7b8e1d4ce4f37cc23d9f83808e6f2",
+      "source": {
+        "revision": "a76f9c91de09f909362344ac9aa5cf309946b767",
+        "path": "README.md",
+        "sha256": "887699dbfd71acd63806da1bd2b4163f3dc1729733e3a7bd6c2e723b8b686c24",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 172, item 13, the question about least common multiples as divisor-sum champions",
+        "prior_credit": "Erdős records the case of one summand and gives 18 as a two-summand champion outside the least-common-multiple sequence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is $M_m$ an $r$-champion for every pair of positive integers $m,r$?",
+          "title": "Whether initial-segment least common multiples are divisor-sum champions for every summand limit",
+          "value": "Tests the record condition for the first missing sum at every positive summand limit."
+        },
+        "zh": {
+          "statement": "对每对正整数 $m,r$，$M_m$ 都是 $r$-冠军吗？",
+          "title": "初始整数段的最小公倍数是否对每个项数限制都是冠军",
+          "value": "核验每个正项数限制下首个缺失和是否满足纪录条件。"
+        }
+      }
+    }
+  }
 }
